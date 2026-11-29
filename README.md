@@ -2,70 +2,57 @@
 
 Engineering Intelligence. Building Tomorrow.
 
-Built to the *Website Master Development Blueprint v2.0*: Next.js (App Router) + React + TypeScript + Tailwind CSS v4, with a dependency-free canvas "Intelligence Core" signature visual.
+Built to the *Website Master Development Blueprint v2.0*: Next.js (App Router) + React + TypeScript + Tailwind CSS v4.
+
+**Going live?** Follow [LAUNCH.md](LAUNCH.md) — domain, Vercel, Google Workspace, Resend and the go-live checklist.
 
 ## Getting started
 
-Requires **Node.js 20.9+** (LTS recommended).
+Requires **Node.js 20.9+**.
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in values
+cp .env.example .env.local   # then fill in values (never commit this file)
 npm run dev                  # http://localhost:3000
 ```
 
-Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run typecheck` | TypeScript check |
+| `npm test` | End-to-end suite in Edge: pages, forms, navigation, accessibility (WCAG 2.2 AA), links, share images, mobile |
+| `npm run test:screens` | Full-page screenshots of every route at 3 sizes → `screenshots/` |
+| `npm run eval:assistant` | Assistant quality evaluation against the running site (~1 US cent; needs `ANTHROPIC_API_KEY`) |
+
+GitHub Actions runs typecheck, build and the test suite on every push ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 
 ## Where things live
 
 ```
 src/
-  app/                 routes, layouts, metadata, sitemap/robots, /api/contact
-  components/
-    layout/            Header (dropdown + mobile drawer), Footer, Logo
-    sections/          Hero, Capabilities, ProcessPath, Principles, CtaBand, …
-    visuals/           IntelligenceCore (canvas), CoreFallback (SVG), ServiceGlyph
-    forms/             ContactForm
-    projects/          ProjectCard, ProjectsIndex (filters)
-    ui/ motion/ seo/   primitives, Reveal, JSON-LD
-  config/site.ts       brand name, contact details, socials, nav (single source of truth)
-  content/             services, solutions, process, principles, technologies, projects, insights
-  lib/                 validation (zod), email delivery, rate limit, SEO, analytics shim
-public/brand/          logo mark
+  app/                 routes, metadata, sitemap/robots, share images (og/), API routes
+    api/contact        project enquiries      api/talent      talent pool
+    api/assistant      site assistant (Claude Haiku 5.5, answers from site content only)
+  components/          layout, sections, motion, visuals, forms, projects, assistant
+  config/site.ts       brand name, contact details, socials, navigation — single source of truth
+  content/             services, solutions, industries, projects, insights, process,
+                       commitments, engagements, careers, readiness, architecture
+  lib/                 validation, email, rate limit, SEO, share images, assistant knowledge
+evals/assistant/       assistant evaluation cases and runner
+tests/e2e/             Playwright tests
 ```
 
 ## Editing content
 
-- **Brand / contact / socials**: `src/config/site.ts`. Values set to `null` are hidden until you fill them in, so unverified details never show.
-- **Services**: `src/content/services.ts`. Each one generates `/services/<slug>`.
-- **Projects**: add entries to `src/content/projects.ts` and set `publishApproved: true`. Until at least one exists, the homepage "Selected work" section is hidden and `/projects` shows a "being prepared" state. Put images in `public/projects/<slug>/`.
-- **Insights**: `src/content/insights.ts`. The nav link and sitemap entry stay hidden while it's empty.
-- **Technology list**: `src/content/technologies.ts`. Verify it before launch.
-- **Legal**: privacy and terms are drafts. Set `legal.reviewed = true` in `site.ts` after legal review to remove the draft notice.
+- **Contact details / socials**: `src/config/site.ts` — `null` values stay hidden, so nothing unverified is shown.
+- **Case studies**: `src/content/projects.ts`. Client names are confidential; publish delivery facts, not unmeasured impact claims. Screenshots go in `public/projects/<slug>/`.
+- **Articles**: `src/content/insights.ts`. **Industries**: `src/content/industries.ts`. **Open roles**: `src/content/careers.ts`.
+- The assistant's knowledge is built automatically from these files — no separate update needed. Run `npm run eval:assistant` after changing it.
+- **Legal**: set `legal.reviewed = true` in `site.ts` after qualified review to remove the draft notice.
 
-## Contact form
+## Content rules
 
-Client and server share one zod schema (`src/lib/validation/contact.ts`). The API route enforces the following:
-
-- same-origin check, JSON-only, 16 KB size cap
-- honeypot field and per-IP rate limit (5 requests per 10 minutes, in memory)
-- delivery through Resend (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`)
-
-Behaviour by environment:
-
-- **Development without keys:** submissions are accepted and logged without personal data.
-- **Production without keys:** the form shows a recoverable error. Enquiries are never silently discarded.
-
-To add a CRM later, put an adapter next to `src/lib/email.ts`.
-
-## Before launch (blueprint §21–22)
-
-- [ ] Name, domain and trademark clearance; set `legalName`
-- [ ] Verified contact email and socials in `site.ts`
-- [ ] Resend domain verified (SPF, DKIM, DMARC) and env vars set
-- [ ] Approved projects added
-- [ ] Technology list verified
-- [ ] Legal review of privacy and terms
-- [ ] Analytics provider chosen (`src/lib/analytics.ts`), then update the CSP in `next.config.ts`
-- [ ] OG share image designed
-- [ ] Lighthouse and accessibility pass on mid-range mobile
+No invented clients, testimonials, metrics, certifications or history. Client names and the company's location are not published. See the blueprint and `src/content/projects.ts` for details.
