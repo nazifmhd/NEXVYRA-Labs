@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { siteConfig } from "@/config/site";
+import { siteConfig, socialLinks } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -97,6 +97,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 logo: `${siteConfig.siteUrl}${brand.logoMark}`,
                 slogan: brand.tagline,
                 description: brand.description,
+                // Official profiles: lets Google connect them to this site in results.
+                ...(socialLinks().length > 0 && { sameAs: socialLinks().map((s) => s.href) }),
               },
               {
                 "@type": "WebSite",

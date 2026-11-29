@@ -1,6 +1,6 @@
 # Launch guide — nexvyralabs.com
 
-Domain **nexvyralabs.com** · hosting **Vercel** · mailboxes **Google Workspace** · website form email **Resend**.
+Domain **nexvyralabs.com** (main address **www.nexvyralabs.com**) · hosting **Vercel** · mailboxes **Google Workspace** · website form email **Resend**.
 
 The steps below are in order. Each takes a few minutes. Values shown inside the provider dashboards (Vercel, Google, Resend) always take precedence over the examples here.
 
@@ -26,7 +26,7 @@ Alternative: Namecheap or Porkbun. The steps are the same; you add the DNS recor
 
    | Name | Value |
    |---|---|
-   | `NEXT_PUBLIC_SITE_URL` | `https://nexvyralabs.com` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://www.nexvyralabs.com` |
    | `ANTHROPIC_API_KEY` | your Claude API key (same as `.env.local`) |
    | `RESEND_API_KEY` | from step 5 (add it then, and redeploy) |
    | `CONTACT_TO_EMAIL` | `hello@nexvyralabs.com` |
@@ -36,7 +36,7 @@ Alternative: Namecheap or Porkbun. The steps are the same; you add the DNS recor
 
 ## 3. Connect the domain to Vercel
 
-1. Vercel project → **Settings → Domains** → add `nexvyralabs.com`, then add `www.nexvyralabs.com` and set it to **redirect** to `nexvyralabs.com`.
+1. Vercel project → **Settings → Domains** → add `nexvyralabs.com`. Vercel's default (used here) makes **`www.nexvyralabs.com` the main address** and `nexvyralabs.com` a **308 redirect** to it. Keep `NEXT_PUBLIC_SITE_URL` matching the main address.
 2. Vercel shows the DNS records to create. In Cloudflare → **DNS → Records**, add exactly what Vercel shows. Typically:
 
    | Type | Name | Value | Proxy |
@@ -47,24 +47,100 @@ Alternative: Namecheap or Porkbun. The steps are the same; you add the DNS recor
    Keep these records **DNS only** — Vercel provides HTTPS and its own network.
 3. Wait for Vercel to show **Valid Configuration** (minutes, occasionally up to an hour). HTTPS certificates are issued automatically.
 
-## 4. Google Workspace mailboxes
+## 4. Google Workspace email
 
-1. Sign up at workspace.google.com with the domain `nexvyralabs.com`. One user is enough to start (e.g. your own address).
-2. **Verify the domain**: Google gives a TXT record (`google-site-verification=…`). Add it in Cloudflare DNS (Name `@`).
-3. **Mail routing** — add Google's MX record (Google shows it during setup; for new setups it is):
+**The plan:** **1 paid user** (you) + **5 free group addresses**. Every email sent to a group address lands in your inbox. Add more people to a group (or more paid users) later — no website change needed.
 
-   | Type | Name | Mail server | Priority |
+| Address | Kind | Who receives it now | Cost |
+|---|---|---|---|
+| `nazif@nexvyralabs.com` (or your choice) | User (your login) | you | ~US$7–8.40 / month |
+| `hello@nexvyralabs.com` | Group | you | free |
+| `sales@nexvyralabs.com` | Group | you | free |
+| `support@nexvyralabs.com` | Group | you | free |
+| `careers@nexvyralabs.com` | Group | you | free |
+| `dmarc@nexvyralabs.com` | Group | you (automatic reports only) | free |
+
+Where you add DNS records below: **Cloudflare → nexvyralabs.com → DNS → Records → Add record**.
+
+### 4.1 Sign up
+1. Go to **workspace.google.com → Get started**.
+2. Business name: `NEXVYRA Labs`. Number of employees: **Just you**.
+3. When asked *"Does your business have a domain?"* → **Yes, I have one I can use** → enter `nexvyralabs.com`.
+4. Create your user — this is your login, e.g. `nazif@nexvyralabs.com`.
+5. Choose **Business Starter**. Billing starts after the 14-day trial.
+
+### 4.2 Verify you own the domain
+1. Google shows a TXT value starting with `google-site-verification=…`. Copy it.
+2. In Cloudflare, add:
+
+   | Type | Name | Content | TTL |
    |---|---|---|---|
-   | MX | `@` | `smtp.google.com` | 1 |
+   | TXT | `@` | `google-site-verification=…` (paste exactly) | Auto |
 
-4. **SPF** (who may send as your domain):
+3. Back in Google, click **Verify** (it can take a few minutes — retry if it fails first time).
 
-   | Type | Name | Value |
+### 4.3 Route email to Google (MX)
+In Cloudflare, add (Google shows this during setup — use its value if different):
+
+| Type | Name | Mail server | Priority | TTL |
+|---|---|---|---|---|
+| MX | `@` | `smtp.google.com` | `1` | Auto |
+
+Delete any other MX records on `@` if Cloudflare created some. Then click **Activate Gmail** in Google.
+
+### 4.4 SPF — who may send email as your domain
+In Cloudflare, add:
+
+| Type | Name | Content |
+|---|---|---|
+| TXT | `@` | `v=spf1 include:_spf.google.com ~all` |
+
+There must be only **one** TXT record starting with `v=spf1` on `@`.
+
+### 4.5 DKIM — signs your email so it isn't marked as spam
+1. Open **admin.google.com → Apps → Google Workspace → Gmail → Authenticate email**.
+2. Click **Generate new record** (keep 2048-bit) → Google shows a name `google._domainkey` and a long value starting `v=DKIM1;…`.
+3. In Cloudflare, add:
+
+   | Type | Name | Content |
    |---|---|---|
-   | TXT | `@` | `v=spf1 include:_spf.google.com ~all` |
+   | TXT | `google._domainkey` | the long `v=DKIM1;…` value (paste exactly) |
 
-5. **DKIM**: Google Admin → **Apps → Google Workspace → Gmail → Authenticate email** → generate a key → add the `google._domainkey` TXT record it shows → click **Start authentication**.
-6. **Aliases (free)**: Admin → your user → **Add alternate email** → `hello@`, `careers@`, `dmarc@`. Aliases deliver to your mailbox without paying for extra users.
+4. Wait ~10 minutes, then click **Start authentication** in Google. The status should become *"Authenticating email"*.
+
+### 4.6 Allow the groups to receive outside email
+By default groups may reject mail from outside the company — clients and the website form must be able to reach them.
+
+1. **admin.google.com → Apps → Google Workspace → Groups for Business**.
+2. Make sure **Service status** is **On**.
+3. Open **Sharing settings** and tick:
+   - **Group owners can allow incoming email from outside the organization**
+   - **Group owners can allow external members** (lets you add a teammate's personal Gmail to a group later, if needed)
+4. **Save**.
+
+### 4.7 Create the 5 groups
+Repeat for each of `hello`, `sales`, `support`, `careers`, `dmarc`:
+
+1. **admin.google.com → Directory → Groups → Create group**.
+2. Fill in:
+   - **Group name:** e.g. `NEXVYRA Hello` (`Sales`, `Support`, `Careers`, `DMARC Reports`)
+   - **Group email:** `hello` (then `sales`, `support`, `careers`, `dmarc`) @ `nexvyralabs.com`
+   - **Group owners:** you
+3. **Access settings** → Access type **Custom** → in the **Who can post** row tick **External** (plus Group members/Managers/Owners). Leave **Who can join** as *Only invited users*.
+4. **Create group** → then **Add members** → add your own address. Under **Subscription**, keep **Each email** so every message arrives in your inbox.
+
+### 4.8 Reply *from* hello@, sales@ etc.
+So clients see replies from the address they wrote to:
+
+1. In Gmail → **⚙ Settings → See all settings → Accounts → Send mail as → Add another email address**.
+2. Enter e.g. `hello@nexvyralabs.com`, keep **Treat as an alias** ticked → **Next** → Google sends a confirmation email, which arrives in your inbox through the group → click the link.
+3. Repeat for `sales@`, `support@`, `careers@`.
+4. Tip: choose **"Reply from the same address the message was sent to"** on the same settings page.
+
+### 4.9 Test
+From a **personal** email (not your company one), send one email each to `hello@`, `sales@`, `support@` and `careers@`. All four should arrive in your inbox within a minute. Reply to one and check it shows as from the group address.
+
+**Adding a team member later:** either add their personal Gmail to the right groups (free, needs 4.6), or create them a paid user (Admin → **Directory → Users → Add new user**) and add that to the groups.
 
 ## 5. Resend (website form email)
 
@@ -99,13 +175,14 @@ Once `hello@nexvyralabs.com` receives mail, set it in `src/config/site.ts` → `
 
 Run through these on the live domain:
 
-- [ ] `https://nexvyralabs.com` loads with a padlock; `www.` and `http://` redirect to it
+- [ ] `https://www.nexvyralabs.com` loads with a padlock; `nexvyralabs.com` and `http://` redirect to it
 - [ ] Contact form: send a real enquiry → it arrives at hello@ → the visitor lands on the thank-you page
 - [ ] Talent-pool form: submit → arrives at hello@
 - [ ] Assistant: ask "What services do you offer?" → it answers
 - [ ] Share a page link in LinkedIn's **Post Inspector** → the branded preview image appears
+- [ ] Emails from a personal address to hello@, sales@, support@ and careers@ all arrive
 - [ ] Send a test email from Gmail to an outside address → check the headers show **SPF, DKIM and DMARC: pass**
-- [ ] Google Search Console: add the domain, submit `https://nexvyralabs.com/sitemap.xml`
+- [ ] Google Search Console: add the domain, submit `https://www.nexvyralabs.com/sitemap.xml`
 - [ ] Privacy Policy and Terms reviewed by a qualified person → set `legal.reviewed = true` in `src/config/site.ts`
 - [ ] Decide on analytics (optional) — Plausible or Umami; update the CSP in `next.config.ts` when added
 - [ ] Someone named owns: the enquiry inbox, domain/Workspace/Vercel renewals and monitoring (blueprint §19)
