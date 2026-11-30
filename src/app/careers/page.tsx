@@ -72,6 +72,13 @@ export default function CareersPage() {
               <p className="mt-6 text-[0.9rem] leading-relaxed text-muted">
                 We keep talent-pool details only for recruitment and delete them on request. See our privacy notice for details.
               </p>
+              <p className="mt-3 text-[0.9rem] leading-relaxed text-muted">
+                Questions about careers? Email{" "}
+                <a href="mailto:careers@nexvyralabs.com" className="text-action underline underline-offset-2">
+                  careers@nexvyralabs.com
+                </a>
+                .
+              </p>
             </div>
             <div className="lg:col-span-7">
               <div className="rounded-[1.75rem] border border-line bg-white p-6 sm:p-10">

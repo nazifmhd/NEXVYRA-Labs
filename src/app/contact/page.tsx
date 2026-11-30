@@ -35,12 +35,21 @@ export default function ContactPage() {
               <div className="rounded-2xl border border-line bg-mist p-6">
                 <p className="font-mono text-[0.72rem] tracking-[0.14em] text-muted uppercase">Where we work</p>
                 <p className="mt-2 text-[1rem] text-navy">{contact.locationLine}</p>
-                {contact.email && (
+                {contact.mailboxes.length > 0 && (
                   <>
-                    <p className="mt-5 font-mono text-[0.72rem] tracking-[0.14em] text-muted uppercase">Email</p>
-                    <a href={`mailto:${contact.email}`} className="mt-1 block text-[1rem] text-action underline underline-offset-2">
-                      {contact.email}
-                    </a>
+                    <p className="mt-5 font-mono text-[0.72rem] tracking-[0.14em] text-muted uppercase">Or email us directly</p>
+                    <dl className="mt-2 space-y-3">
+                      {contact.mailboxes.map((m) => (
+                        <div key={m.email}>
+                          <dt className="text-[0.85rem] text-muted">{m.purpose}</dt>
+                          <dd className="min-w-0">
+                            <a href={`mailto:${m.email}`} className="block break-all text-[1rem] text-action underline underline-offset-2">
+                              {m.email}
+                            </a>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </>
                 )}
                 {contact.phone && (

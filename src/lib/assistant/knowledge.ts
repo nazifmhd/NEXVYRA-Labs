@@ -25,7 +25,7 @@ export function buildSiteKnowledge(): string {
   L.push(`Working model: ${contact.locationLine}. The company does not publish where it is based.`);
   L.push(
     contact.email
-      ? `Contact: email ${contact.email}, or the project enquiry form at /contact.`
+      ? `Contact: the project enquiry form at /contact, or email directly — ${contact.mailboxes.map((m) => `${m.purpose}: ${m.email}`).join("; ")}. No public phone number is listed.`
       : `Contact: the project enquiry form at /contact (the fastest way to reach the team). No public email or phone number is listed.`,
   );
 

@@ -1,4 +1,6 @@
-@import "tailwindcss";
+/* Scan only src/ for classes — otherwise test output (test-results/, traces)
+   triggers CSS rebuilds and page reloads in dev while tests run. */
+@import "tailwindcss" source("..");
 
 /* ------------------------------------------------------------------
    Design tokens — raw palette (blueprint §3.2)

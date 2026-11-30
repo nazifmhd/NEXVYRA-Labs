@@ -24,7 +24,15 @@ export const siteConfig = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   contact: {
-    email: null as string | null,
+    /** Main public address (verified 2026-11-30). */
+    email: "hello@nexvyralabs.com" as string | null,
+    /** Direct addresses by purpose — each verified to receive and reply. */
+    mailboxes: [
+      { purpose: "New projects", email: "hello@nexvyralabs.com" },
+      { purpose: "Sales & partnerships", email: "sales@nexvyralabs.com" },
+      { purpose: "Existing clients", email: "support@nexvyralabs.com" },
+      { purpose: "Careers", email: "careers@nexvyralabs.com" },
+    ] as { purpose: string; email: string }[],
     phone: null as string | null,
     /** Publish only if approved. */
     address: null as string | null,
