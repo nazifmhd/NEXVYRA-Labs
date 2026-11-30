@@ -41,9 +41,10 @@ export const siteConfig = {
   },
 
   social: {
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/company/nexvyralabs" as string | null,
+    facebook: "https://www.facebook.com/nexvyralabs" as string | null,
+    instagram: "https://www.instagram.com/nexvyralabs/" as string | null,
     github: null as string | null,
-    instagram: null as string | null,
   },
 
   serviceAreas: ["Worldwide (remote)"],
@@ -83,7 +84,8 @@ export function socialLinks() {
   const s = siteConfig.social;
   return [
     s.linkedin && { label: "LinkedIn", href: s.linkedin },
-    s.github && { label: "GitHub", href: s.github },
     s.instagram && { label: "Instagram", href: s.instagram },
+    s.facebook && { label: "Facebook", href: s.facebook },
+    s.github && { label: "GitHub", href: s.github },
   ].filter(Boolean) as NavItem[];
 }
