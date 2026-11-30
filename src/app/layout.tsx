@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { siteConfig, socialLinks } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -11,6 +12,8 @@ import { Assistant } from "@/components/assistant/Assistant";
 import { routeTitles } from "@/lib/assistant/routes";
 import { ogImagePath } from "@/lib/og/registry";
 import "./globals.css";
+
+const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
 
 // Self-hosted variable fonts (no build-time network dependency, no third-party font requests).
 const inter = localFont({
@@ -111,6 +114,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             ],
           }}
         />
+        {/* Cookieless analytics (Umami Cloud). Only loads when the website ID is
+            set, and only counts visits on the live domain — not previews or localhost. */}
+        {UMAMI_ID ? (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={UMAMI_ID}
+            data-domains={new URL(siteConfig.siteUrl).hostname}
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

@@ -31,6 +31,7 @@ Alternative: Namecheap or Porkbun. The steps are the same; you add the DNS recor
    | `RESEND_API_KEY` | from step 5 (add it then, and redeploy) |
    | `CONTACT_TO_EMAIL` | `hello@nexvyralabs.com` |
    | `CONTACT_FROM_EMAIL` | `NEXVYRA Labs <website@nexvyralabs.com>` |
+   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID (step 9) |
 
 4. **Deploy.** You get a preview address like `nexvyra-labs.vercel.app` — check it works.
 
@@ -184,8 +185,20 @@ Run through these on the live domain:
 - [ ] Send a test email from Gmail to an outside address → check the headers show **SPF, DKIM and DMARC: pass**
 - [ ] Google Search Console: add the domain, submit `https://www.nexvyralabs.com/sitemap.xml`
 - [ ] Privacy Policy and Terms reviewed by a qualified person → set `legal.reviewed = true` in `src/config/site.ts`
-- [ ] Decide on analytics (optional) — Plausible or Umami; update the CSP in `next.config.ts` when added
+- [ ] Analytics: Umami dashboard shows your own visit (step 9)
 - [ ] Someone named owns: the enquiry inbox, domain/Workspace/Vercel renewals and monitoring (blueprint §19)
+
+## 9. Analytics (Umami Cloud)
+
+Cookieless and privacy-friendly — no cookie banner needed. Free Hobby plan.
+
+1. Sign up at **cloud.umami.is** (use your company account).
+2. **Settings → Websites → Add website** → Name `NEXVYRA Labs`, Domain `www.nexvyralabs.com` → **Save**.
+3. Open the website → **Edit** → copy the **Website ID** (looks like `a1b2c3d4-…`).
+4. Vercel → **Settings → Environment Variables** → add `NEXT_PUBLIC_UMAMI_WEBSITE_ID` = that ID (Production; it is public, not a secret) → **Redeploy**.
+5. Visit the live site, then check Umami → **Realtime**: your visit appears.
+
+Besides page views, the site records these actions (no personal data): `contact_form_start`, `contact_form_submit_success`, `contact_form_error`, `talent_pool_submit_success`, `service_detail_view`, `project_case_study_view`, `assistant_open`, `assistant_feedback`, `primary_cta_click`. See them under **Events**.
 
 ## After launch
 

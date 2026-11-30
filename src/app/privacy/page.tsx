@@ -41,7 +41,12 @@ export default function PrivacyPage() {
         assistant conversations on this website, and we do not use them to identify you. Please don’t enter personal or confidential information
         into the assistant.
       </p>
-      <p>This website does not currently use advertising or tracking cookies.</p>
+      <p>
+        <strong>Website analytics:</strong> we use Umami, a privacy-focused analytics service, to count visits and understand which pages are
+        useful — for example pages viewed, referring website, country, device type and whether a form was submitted. Umami does not use cookies,
+        does not track you across other websites and does not collect names, email addresses or anything you type into forms.
+      </p>
+      <p>This website does not use advertising or tracking cookies.</p>
 
       <h2>How we use it</h2>
       <ul>

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { talentAreas } from "@/content/careers";
@@ -61,6 +62,7 @@ export function TalentForm() {
         body: JSON.stringify({ ...parsed.data, hp: honeypot.current?.value ?? "" }),
       });
       if (res.ok) {
+        track("talent_pool_submit_success");
         setStatus("done");
         requestAnimationFrame(() => doneRef.current?.focus());
         return;

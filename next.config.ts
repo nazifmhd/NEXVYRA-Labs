@@ -4,14 +4,17 @@ const isDev = process.env.NODE_ENV !== "production";
 
 // Considered CSP for a static-first marketing site. Next.js injects inline
 // bootstrap scripts, so 'unsafe-inline' is required for scripts unless a
-// nonce-based middleware is added later. Tighten when analytics is chosen.
+// nonce-based middleware is added later. Umami Cloud (cookieless analytics)
+// is the only third-party origin.
+const UMAMI = "https://cloud.umami.is";
+const UMAMI_API = "https://gateway.umami.is"; // where the Cloud script sends events
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${UMAMI}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${UMAMI} ${UMAMI_API}${isDev ? " ws:" : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

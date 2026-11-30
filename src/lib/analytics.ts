@@ -1,8 +1,7 @@
 /**
- * Privacy-conscious analytics shim (blueprint §10.3).
- * No provider is wired yet. When one is chosen (e.g. Plausible or a
- * self-hosted option), forward events here. Never pass personal data
- * (names, emails, message content) as event properties.
+ * Privacy-conscious analytics (blueprint §10.3), sent to Umami — cookieless,
+ * no personal data. Page views are automatic; this records key actions.
+ * Never pass personal data (names, emails, message content) as properties.
  */
 export type AnalyticsEvent =
   | "primary_cta_click"
@@ -11,6 +10,7 @@ export type AnalyticsEvent =
   | "contact_form_start"
   | "contact_form_submit_success"
   | "contact_form_error"
+  | "talent_pool_submit_success"
   | "outbound_link_click"
   | "assistant_open"
   | "assistant_feedback";
@@ -19,14 +19,14 @@ type Props = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    plausible?: (event: string, options?: { props?: Props }) => void;
+    umami?: { track: (event: string, data?: Props) => void };
   }
 }
 
 export function track(event: AnalyticsEvent, props?: Props) {
   if (typeof window === "undefined") return;
   try {
-    window.plausible?.(event, props ? { props } : undefined);
+    window.umami?.track(event, props);
     if (process.env.NODE_ENV === "development") {
       console.debug("[analytics]", event, props ?? "");
     }
