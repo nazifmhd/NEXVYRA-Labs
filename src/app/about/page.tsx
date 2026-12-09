@@ -11,6 +11,7 @@ import { IntelligenceCore } from "@/components/visuals/IntelligenceCore";
 
 export const metadata = pageMetadata({
   title: "About",
+  seoTitle: "About Us — AI Engineering Company",
   description:
     "NEXVYRA Labs is an engineering-led technology company combining AI engineering, software engineering, intelligent automation and digital innovation.",
   path: "/about",

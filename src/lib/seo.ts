@@ -4,14 +4,17 @@ import { ogImagePath } from "@/lib/og/registry";
 
 type PageMetaInput = {
   title: string;
+  /** Search-result title (keyword-rich). Defaults to `title`. */
+  seoTitle?: string;
   description: string;
   path: string;
   noindex?: boolean;
 };
 
-export function pageMetadata({ title, description, path, noindex }: PageMetaInput): Metadata {
+export function pageMetadata({ title: name, seoTitle, description, path, noindex }: PageMetaInput): Metadata {
+  const title = seoTitle ?? name;
   const url = `${siteConfig.siteUrl}${path === "/" ? "" : path}`;
-  const image = { url: ogImagePath(path), width: 1200, height: 630, alt: `${title} — ${siteConfig.brand.displayName}` };
+  const image = { url: ogImagePath(path), width: 1200, height: 630, alt: `${name} — ${siteConfig.brand.displayName}` };
   return {
     title,
     description,

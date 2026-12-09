@@ -6,6 +6,7 @@ import { ReadinessCheck } from "@/components/readiness/ReadinessCheck";
 
 export const metadata = pageMetadata({
   title: "AI Readiness Check",
+  seoTitle: "AI Readiness Check — Free Self-Assessment",
   description:
     "A free two-minute self-assessment of your organisation’s readiness for AI across goals, data, process and governance — with a suggested first step.",
   path: "/ai-readiness",

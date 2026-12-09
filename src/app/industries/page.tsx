@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Industries",
+  seoTitle: "AI & Software for Healthcare, Retail & Finance",
   description: "AI, automation and software for healthcare and clinics, retail and e-commerce, and finance and professional services.",
   path: "/industries",
 });

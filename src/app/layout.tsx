@@ -42,7 +42,7 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add('
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: { default: `${brand.displayName} — ${brand.tagline}`, template: `%s | ${brand.displayName}` },
+  title: { default: `${brand.displayName} — AI Engineering & Software Development Company`, template: `%s | ${brand.displayName}` },
   description: brand.description,
   applicationName: brand.displayName,
   alternates: { canonical: "/" },

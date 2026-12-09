@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Our Process",
+  seoTitle: "How We Deliver AI & Software Projects",
   description:
     "How NEXVYRA Labs delivers: Discover, Strategize, Design, Engineer, Deploy and Evolve — with a clear client-facing artefact at every stage.",
   path: "/process",

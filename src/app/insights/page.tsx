@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Insights",
+  seoTitle: "AI Engineering Insights & Articles",
   description: "Technical articles, engineering notes and company updates from NEXVYRA Labs.",
   path: "/insights",
   noindex: insights.length === 0,

@@ -9,6 +9,7 @@ import { CoreFallback } from "@/components/visuals/CoreFallback";
 
 export const metadata = pageMetadata({
   title: "Projects",
+  seoTitle: "AI & Software Case Studies",
   description: "Case studies and projects from NEXVYRA Labs across AI engineering, software, automation and platforms.",
   path: "/projects",
 });

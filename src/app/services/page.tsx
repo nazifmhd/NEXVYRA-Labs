@@ -13,6 +13,7 @@ import { Engagements } from "@/components/sections/Engagements";
 
 export const metadata = pageMetadata({
   title: "Services",
+  seoTitle: "AI & Software Development Services",
   description:
     "AI engineering, software engineering, intelligent automation and digital innovation — four connected disciplines for building intelligent, dependable systems.",
   path: "/services",

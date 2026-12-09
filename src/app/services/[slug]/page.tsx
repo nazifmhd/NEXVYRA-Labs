@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata({ title: s.title, description: s.seoDescription, path: `/services/${s.slug}` });
+  return pageMetadata({ title: s.title, seoTitle: `${s.title} Services`, description: s.seoDescription, path: `/services/${s.slug}` });
 }
 
 const projectCategory: Record<ServiceSlug, ProjectCategory> = {

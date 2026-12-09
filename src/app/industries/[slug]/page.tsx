@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) return {};
-  return pageMetadata({ title: ind.title, description: ind.seoDescription, path: `/industries/${ind.slug}` });
+  return pageMetadata({ title: ind.title, seoTitle: `AI & Software for ${ind.title}`, description: ind.seoDescription, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: Props) {

@@ -9,6 +9,7 @@ import { TalentForm } from "@/components/forms/TalentForm";
 
 export const metadata = pageMetadata({
   title: "Careers",
+  seoTitle: "Careers in AI & Software Engineering",
   description: "Engineering at NEXVYRA Labs: how we work, current openings and our talent pool.",
   path: "/careers",
 });

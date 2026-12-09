@@ -7,6 +7,7 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 
 export const metadata = pageMetadata({
   title: "Contact",
+  seoTitle: "Contact Us — Start an AI or Software Project",
   description: "Start a conversation with NEXVYRA Labs about a project, consultation or partnership.",
   path: "/contact",
 });

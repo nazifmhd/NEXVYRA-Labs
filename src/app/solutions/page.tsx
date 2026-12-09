@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Solutions",
+  seoTitle: "AI Agents, Automation & Software Solutions",
   description:
     "Problem-led solutions: AI knowledge assistants, operations workflows, document processing, decision support and custom platforms.",
   path: "/solutions",
