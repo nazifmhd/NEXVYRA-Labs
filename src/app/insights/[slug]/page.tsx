@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
+import { ogImagePath } from "@/lib/og/registry";
 import { formatDate, getInsight, insights, readingTime, type Block } from "@/content/insights";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -95,7 +96,8 @@ export default async function ArticlePage({ params }: Props) {
           description: a.excerpt,
           datePublished: a.publishDate,
           dateModified: a.updatedDate ?? a.publishDate,
-          author: { "@type": "Organization", name: a.author },
+          image: [`${siteConfig.siteUrl}${ogImagePath(`/insights/${a.slug}`)}`],
+          author: { "@type": "Organization", name: a.author, url: siteConfig.siteUrl },
           publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
           mainEntityOfPage: url,
         }}
