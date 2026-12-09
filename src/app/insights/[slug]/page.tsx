@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { ogImagePath } from "@/lib/og/registry";
+
+/** "2026-11-27" → "2026-11-27T00:00:00+00:00"; full timestamps pass through. */
+const isoDateTime = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+00:00` : d);
 import { formatDate, getInsight, insights, readingTime, type Block } from "@/content/insights";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -94,8 +97,9 @@ export default async function ArticlePage({ params }: Props) {
           "@type": "Article",
           headline: a.title,
           description: a.excerpt,
-          datePublished: a.publishDate,
-          dateModified: a.updatedDate ?? a.publishDate,
+          // Full ISO 8601 with time zone, as search engines expect.
+          datePublished: isoDateTime(a.publishDate),
+          dateModified: isoDateTime(a.updatedDate ?? a.publishDate),
           image: [`${siteConfig.siteUrl}${ogImagePath(`/insights/${a.slug}`)}`],
           author: { "@type": "Organization", name: a.author, url: siteConfig.siteUrl },
           publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
