@@ -96,6 +96,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 "@type": "Organization",
                 "@id": `${siteConfig.siteUrl}/#organization`,
                 name: brand.legalName ?? brand.displayName,
+                // Other names people search for the company by.
+                alternateName: [brand.wordmark, "Nexvyra Labs", "nexvyralabs"],
                 url: siteConfig.siteUrl,
                 logo: `${siteConfig.siteUrl}${brand.logoMark}`,
                 slogan: brand.tagline,
@@ -108,6 +110,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 "@id": `${siteConfig.siteUrl}/#website`,
                 url: siteConfig.siteUrl,
                 name: brand.displayName,
+                alternateName: [brand.wordmark, "nexvyralabs.com"],
                 publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
                 inLanguage: "en",
               },
