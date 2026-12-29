@@ -9,9 +9,11 @@ import { Parallax } from "@/components/motion/Parallax";
 export function CtaBand({
   title = "Your next big idea starts here.",
   body = "Tell us what you’re trying to achieve. We’ll help you work out what to build, how to build it and what it will take.",
+  cta = { href: "/contact", label: "Discuss a Project" },
 }: {
   title?: string;
   body?: string;
+  cta?: { href: string; label: string };
 }) {
   return (
     <section className="bg-white py-20 sm:py-24" aria-labelledby="cta-title">
@@ -30,8 +32,8 @@ export function CtaBand({
             <p className="mt-5 max-w-lg text-[1.08rem] leading-relaxed text-muted">{body}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <ButtonLink href="/contact" arrow>
-                  Discuss a Project
+                <ButtonLink href={cta.href} arrow>
+                  {cta.label}
                 </ButtonLink>
               </Magnetic>
               {siteConfig.contact.email && (

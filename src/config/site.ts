@@ -62,6 +62,7 @@ export const primaryNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Products", href: "/products" },
   { label: "Industries", href: "/industries" },
   { label: "Projects", href: "/projects" },
   { label: "Process", href: "/process" },

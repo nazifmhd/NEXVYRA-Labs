@@ -420,7 +420,7 @@ export function ContactForm({ aside }: { aside?: ReactNode }) {
                 <>
                   <fieldset>
                     <legend className="text-[0.95rem] font-medium text-navy">What kind of enquiry is this?</legend>
-                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {ENQUIRY_TYPES.map((t, n) => (
                         <label
                           key={t.value}

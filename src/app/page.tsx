@@ -16,6 +16,8 @@ import { Commitments } from "@/components/sections/Commitments";
 import { InsightsPreview } from "@/components/sections/InsightsPreview";
 import { QualityGates } from "@/components/sections/QualityGates";
 import { insights } from "@/content/insights";
+import { ProductsPreview } from "@/components/sections/ProductsPreview";
+import { products } from "@/content/products";
 
 export default function HomePage() {
   // Section indices stay sequential whatever sections are shown.
@@ -35,6 +37,7 @@ export default function HomePage() {
       <FollowSystem index={n()} />
       <ArchitectureExplorer index={n()} />
       {hasWork && <SelectedWork index={n()} />}
+      {products.length > 0 && <ProductsPreview index={n()} />}
       <SolutionsPreview index={n()} />
       <ProcessPath index={n()} />
       <Principles index={n()} />

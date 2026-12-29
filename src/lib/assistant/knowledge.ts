@@ -9,6 +9,7 @@ import { engagements } from "@/content/engagements";
 import { openRoles } from "@/content/careers";
 import { insights } from "@/content/insights";
 import { projects } from "@/content/projects";
+import { products, productStatusLabel } from "@/content/products";
 
 /**
  * Builds the assistant's knowledge from the website's own content files, so
@@ -81,6 +82,21 @@ export function buildSiteKnowledge(): string {
           "\nAll case studies are NEXVYRA Labs client projects; client names are confidential and not published."
       : `No case studies are published yet. Examples can be discussed in a conversation with the team.`,
   );
+
+  L.push(`\n# Products (/products) — software NEXVYRA Labs builds and runs itself`);
+  for (const p of products) {
+    L.push(`\n## ${p.name} (/products/${p.slug}) — status: ${productStatusLabel[p.status]}`);
+    L.push(p.intro);
+    L.push(`For: ${p.audiences.map((a) => `${a.title} — ${a.body}`).join(" | ")}`);
+    L.push(`How it works: ${p.flow.map((f) => `${f.title}: ${f.body}`).join(" | ")}`);
+    L.push(`Features: ${p.highlights.map((h) => `${h.title} — ${h.body}`).join(" | ")}`);
+    L.push(`Plans: ${p.plans.map((pl) => `${pl.name} (${pl.kind}): ${pl.summary} ${pl.modules.join(", ")}`).join(" | ")}`);
+    L.push(`Pricing: ${p.pricing.join(" ")} No prices are published; do not quote or estimate any.`);
+    L.push(`Built-in rules: ${p.rules.map((r) => `${r.title} — ${r.body}`).join(" | ")}`);
+    L.push(`Works with: ${p.worksWith.join(", ")}.`);
+    for (const f of p.faqs) L.push(`Q: ${f.q} A: ${f.a}`);
+    L.push(`To get early access or a walkthrough, use the enquiry form at /contact (enquiry type "Product early access").`);
+  }
 
   L.push(`\n# Careers (/careers)`);
   L.push(openRoles.length ? openRoles.map((r) => `- ${r.title} (${r.type}, ${r.location})`).join("\n") : `There are no open roles right now. People can join the talent pool on /careers.`);

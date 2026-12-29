@@ -14,6 +14,7 @@ export const ENQUIRY_TYPES = [
   { value: "project", label: "New project" },
   { value: "consultation", label: "Consultation" },
   { value: "partnership", label: "Partnership" },
+  { value: "product", label: "Product early access" },
   { value: "general", label: "General enquiry" },
 ] as const;
 
@@ -25,7 +26,7 @@ export const BUDGET_RANGES = [
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
-const enquiryValues = ["project", "consultation", "partnership", "general"] as const;
+const enquiryValues = ["project", "consultation", "partnership", "product", "general"] as const;
 const budgetValues = ["under-5k", "5k-15k", "15k-50k", "50k-plus", "not-sure"] as const;
 
 const optionalText = (max: number) => z.string().trim().max(max, `Please keep this under ${max} characters`).optional().default("");

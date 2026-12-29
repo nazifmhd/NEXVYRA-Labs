@@ -130,11 +130,11 @@ export function Header() {
             : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-[4.5rem] w-full max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 xl:px-12">
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 xl:px-12">
         <Logo />
 
         <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {nav.map((item) =>
               item.href === "/services" ? (
                 <li key={item.href}>
@@ -154,7 +154,7 @@ export function Header() {
                       aria-controls={servicesMenuId}
                       onClick={() => setServicesOpen((o) => !o)}
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.94rem] transition-colors hover:text-action",
+                        "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.94rem] whitespace-nowrap transition-colors hover:text-action",
                         isActive(pathname, "/services") ? "text-action" : "text-navy",
                       )}
                     >
@@ -210,13 +210,13 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
                     className={cn(
-                      "relative rounded-full px-3.5 py-2 text-[0.94rem] transition-colors hover:text-action",
+                      "relative rounded-full px-3 py-2 text-[0.94rem] whitespace-nowrap transition-colors hover:text-action",
                       isActive(pathname, item.href) ? "text-action" : "text-navy",
                     )}
                   >
                     {item.label}
                     {isActive(pathname, item.href) && (
-                      <span className="absolute inset-x-3.5 -bottom-0.5 h-px bg-action" aria-hidden="true" />
+                      <span className="absolute inset-x-3 -bottom-0.5 h-px bg-action" aria-hidden="true" />
                     )}
                   </Link>
                 </li>
@@ -229,11 +229,11 @@ export function Header() {
           <Link
             href="/contact"
             aria-current={isActive(pathname, "/contact") ? "page" : undefined}
-            className="hidden px-3 py-2 text-[0.94rem] text-navy transition-colors hover:text-action xl:inline-block"
+            className="hidden px-3 py-2 text-[0.94rem] whitespace-nowrap text-navy transition-colors hover:text-action xl:inline-block"
           >
             Contact
           </Link>
-          <ButtonLink href="/contact" arrow className="px-5! py-2.5! text-[0.92rem] max-sm:hidden!">
+          <ButtonLink href="/contact" arrow className="px-5! py-2.5! text-[0.92rem] whitespace-nowrap max-sm:hidden!">
             Start a Project
           </ButtonLink>
           <button

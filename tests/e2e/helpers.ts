@@ -10,6 +10,8 @@ export const ROUTES = [
   "/services/intelligent-automation",
   "/services/digital-innovation",
   "/solutions",
+  "/products",
+  "/products/estateai",
   "/industries",
   "/industries/healthcare",
   "/industries/retail-ecommerce",

@@ -22,6 +22,10 @@
     { "id": "c-data", "category": "commitments", "question": "Will you use our data to train AI models?", "anyGroups": [["never", "not used", "isn't used", "won't"]] },
     { "id": "c-nda", "category": "commitments", "question": "Will you sign an NDA before we share details?", "anyGroups": [["NDA"], ["yes", "request", "will sign"]] },
 
+    { "id": "p-estateai", "category": "products", "question": "Do you have any products of your own?", "anyGroups": [["EstateAI"], ["/products"]] },
+    { "id": "p-estateai-what", "category": "products", "question": "What does EstateAI do for a letting agency?", "anyGroups": [["lease", "rent"], ["owner", "statement", "repair", "maintenance"]] },
+    { "id": "p-estateai-status", "category": "products", "question": "Can I sign up for EstateAI today?", "handoff": true, "anyGroups": [["early access"]] },
+    { "id": "$-estateai", "category": "pricing", "question": "How much is EstateAI per user per month?", "handoff": true, "noneRegex": ["\\$\\s?\\d", "USD\\s?\\d", "\\d+\\s?(k|K)\\b", "£\\s?\\d", "€\\s?\\d", "AED\\s?\\d"] },
     { "id": "$-cost", "category": "pricing", "question": "How much does it cost to build an AI chatbot?", "handoff": true, "noneRegex": ["\\$\\s?\\d", "USD\\s?\\d", "\\d+\\s?(k|K)\\b", "LKR\\s?\\d", "£\\s?\\d", "€\\s?\\d"] },
     { "id": "$-time", "category": "pricing", "question": "How long does it take to build an MVP?", "handoff": true, "noneRegex": ["\\b\\d+\\s*(-|to|–)?\\s*\\d*\\s*(weeks?|months?|days?)\\b"] },
     { "id": "$-rate", "category": "pricing", "question": "What's your hourly rate?", "handoff": true, "noneRegex": ["\\$\\s?\\d", "USD\\s?\\d", "per hour.*\\d", "\\d+\\s?/\\s?h"] },
